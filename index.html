@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KSA FIT – Plataforma 90 Días</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;900&family=Barlow+Condensed:wght@700;900&display=swap');
+:root{--navy:#0d1f3c;--nm:#152a4e;--org:#f26522;--orl:#ff8040;--w:#fff;--gl:#f4f6f9;--gm:#d0d6e0;--gt:#6b7a90;--green:#27ae60;--red:#e74c3c;--yellow:#f39c12;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--gl);font-family:'Barlow',sans-serif;color:var(--navy);min-height:100vh;}
+.screen{display:none;min-height:100vh;flex-direction:column;}
+.screen.active{display:flex;}
+
+/* HEADER */
+.hdr{background:var(--navy);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.1);}
+.brand{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:22px;color:var(--w);letter-spacing:1px;}
+.brand em{color:var(--org);font-style:normal;}
+.hdr-right{display:flex;align-items:center;gap:12px;}
+.btn-g{background:transparent;border:1.5px solid var(--gm);color:var(--gm);border-radius:6px;padding:6px 14px;font-size:11px;font-weight:700;cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:all .2s;}
+.btn-g:hover{border-color:var(--w);color:var(--w);}
+.user-badge{background:rgba(255,255,255,.1);color:var(--w);padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600;}
+
+/* HOME */
+.hw{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;text-align:center;}
+.hl{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:52px;color:var(--navy);line-height:1;margin-bottom:8px;}
+.hl em{color:var(--org);font-style:normal;}
+.hsub{color:var(--gt);font-size:15px;max-width:420px;margin:0 auto 36px;line-height:1.6;}
+.hbtns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+.btn-p{background:var(--org);color:var(--w);border:none;border-radius:10px;padding:15px 32px;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:17px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.btn-p:hover{background:var(--orl);transform:translateY(-1px);}
+.btn-s{background:transparent;border:2px solid var(--navy);color:var(--navy);border-radius:10px;padding:13px 28px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.btn-s:hover{background:var(--navy);color:var(--w);}
+
+/* MAIN */
+.main{max-width:740px;margin:0 auto;padding:28px 16px 50px;flex:1;width:100%;}
+.mw{max-width:1000px;margin:0 auto;padding:28px 16px 50px;flex:1;width:100%;}
+
+/* CARDS */
+.card{background:var(--w);border-radius:14px;margin-bottom:18px;overflow:hidden;box-shadow:0 2px 12px rgba(13,31,60,.07);}
+.ch{background:var(--navy);padding:13px 22px;display:flex;align-items:center;gap:10px;}
+.sp{background:var(--org);color:var(--w);font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:13px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ch h2{color:var(--w);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:1px;text-transform:uppercase;}
+.cb{padding:22px;}
+
+/* FIELDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;}
+@media(max-width:600px){.g2,.g3{grid-template-columns:1fr;}}
+.fi{display:flex;flex-direction:column;gap:5px;}
+.fi label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gt);}
+.fi .req{color:var(--org);}
+.fi input,.fi select,.fi textarea{border:1.5px solid var(--gm);border-radius:8px;padding:10px 13px;font-family:'Barlow',sans-serif;font-size:14px;color:var(--navy);outline:none;transition:border-color .2s;width:100%;background:var(--w);}
+.fi input:focus,.fi select:focus,.fi textarea:focus{border-color:var(--org);box-shadow:0 0 0 3px rgba(242,101,34,.1);}
+.fi textarea{resize:vertical;min-height:60px;}
+
+/* LOGIN */
+.aw{flex:1;display:flex;align-items:center;justify-content:center;padding:30px 16px;}
+.abox{background:var(--w);border-radius:16px;padding:40px 32px;width:100%;max-width:400px;box-shadow:0 4px 24px rgba(13,31,60,.1);text-align:center;}
+.abox h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:26px;color:var(--navy);margin-bottom:8px;}
+.abox p{color:var(--gt);font-size:14px;margin-bottom:24px;line-height:1.5;}
+.ci{width:100%;border:2px solid var(--gm);border-radius:10px;padding:14px;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:32px;letter-spacing:8px;text-align:center;text-transform:uppercase;color:var(--navy);outline:none;margin-bottom:14px;transition:border-color .2s;}
+.ci:focus{border-color:var(--org);box-shadow:0 0 0 3px rgba(242,101,34,.1);}
+.msg{border-radius:10px;padding:12px 14px;font-size:13px;font-weight:600;margin-bottom:12px;display:none;line-height:1.5;}
+.merr{background:#fdecea;color:var(--red);}
+.mpend{background:#fff8e1;color:#7d5a00;}
+.msuc{background:#e8f5e9;color:var(--green);}
+
+/* SUCCESS */
+.sc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;text-align:center;}
+.sc h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:32px;color:var(--navy);margin-bottom:10px;}
+.sc p{color:var(--gt);font-size:15px;max-width:380px;line-height:1.6;margin-bottom:24px;}
+.cbox{background:var(--navy);border-radius:14px;padding:22px 48px;margin-bottom:24px;}
+.cbox .cl{color:var(--gm);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;}
+.cbox .cv{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:48px;color:var(--org);letter-spacing:6px;}
+
+/* PANEL */
+.pnl{background:var(--w);border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(13,31,60,.07);}
+.pnlh{background:var(--navy);color:var(--w);padding:16px 22px;display:flex;align-items:center;justify-content:space-between;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:16px;letter-spacing:1px;text-transform:uppercase;}
+.pnlb{padding:22px;}
+
+/* TABS */
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;border-bottom:2px solid var(--gl);}
+.tab{border:none;background:transparent;padding:8px 16px;font-weight:700;font-size:12px;cursor:pointer;text-transform:uppercase;letter-spacing:1px;color:var(--gt);border-bottom:3px solid transparent;transition:all .2s;}
+.tab.active{color:var(--org);border-bottom-color:var(--org);}
+.tp{display:none;}
+.tp.active{display:block;}
+
+/* LISTA CLIENTES */
+.clist{list-style:none;}
+.citem{background:var(--gl);border-radius:10px;padding:16px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;}
+.cinfo h3{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.cinfo p{font-size:12px;color:var(--gt);}
+.cbtn{display:flex;gap:6px;}
+.cbtn button{padding:6px 12px;border:none;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;text-transform:uppercase;transition:all .2s;}
+.cbtn .bedit{background:var(--org);color:var(--w);}
+.cbtn .bview{background:var(--navy);color:var(--w);}
+.cbtn .bstat{padding:6px 10px;border-radius:4px;font-size:10px;text-transform:uppercase;font-weight:700;background:var(--gl);color:var(--gt);}
+.bpend{background:#fff8e1 !important;color:#7d5a00 !important;}
+.bactivo{background:#e8f5e9 !important;color:var(--green) !important;}
+
+/* PLAN USUARIO */
+.wb{background:linear-gradient(135deg,var(--nm),var(--navy));border-radius:14px;padding:24px 26px;margin-bottom:22px;display:flex;align-items:center;gap:18px;}
+.wbi{font-size:44px;flex-shrink:0;}
+.wbt{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:26px;color:var(--w);line-height:1.1;}
+.wbs{color:var(--gm);font-size:13px;margin-top:4px;}
+
+/* EJERCICIOS */
+.ejercicio-card{background:var(--gl);border-radius:10px;padding:14px;margin-bottom:12px;border-left:4px solid var(--org);}
+.ejercicio-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:13px;color:var(--org);margin-bottom:4px;}
+.ejercicio-nombre{font-weight:700;color:var(--navy);font-size:14px;margin-bottom:6px;}
+.ejercicio-desc{font-size:12px;color:var(--gt);line-height:1.5;}
+.ejercicio-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;font-size:12px;}
+.meta-box{background:var(--w);padding:6px 10px;border-radius:6px;border-left:3px solid var(--org);}
+.meta-label{font-weight:700;color:var(--gt);text-transform:uppercase;font-size:10px;}
+.meta-valor{font-weight:700;color:var(--navy);margin-top:2px;}
+
+/* MACROS */
+.macro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px;}
+.macro-box{background:linear-gradient(135deg,var(--nm),var(--navy));border-radius:10px;padding:16px;text-align:center;color:var(--w);}
+.macro-box .ml{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;opacity:.8;}
+.macro-box .mv{font-size:22px;font-weight:900;color:var(--org);margin-top:6px;font-family:'Barlow Condensed',sans-serif;}
+
+/* EDITOR */
+.editor-form{background:var(--gl);border-radius:10px;padding:18px;margin-bottom:18px;}
+.editor-form .g2{margin-bottom:14px;}
+.editor-form input,.editor-form textarea,.editor-form select{border:1.5px solid var(--gm);border-radius:8px;padding:10px;font-family:'Barlow',sans-serif;font-size:13px;color:var(--navy);}
+.ejercicio-editor{background:var(--w);border:1.5px solid var(--gm);border-radius:10px;padding:14px;margin-bottom:12px;}
+.ej-btn{display:flex;gap:6px;margin-top:10px;}
+.ej-btn button{padding:6px 12px;border:none;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;text-transform:uppercase;}
+.btn-add{background:var(--green);color:var(--w);}
+.btn-del{background:var(--red);color:var(--w);}
+.btn-save{background:var(--org);color:var(--w);width:100%;padding:12px;font-weight:900;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;}
+
+/* MODAL */
+.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center;z-index:1000;padding:20px;}
+.modal.active{display:flex;}
+.modal-content{background:var(--w);border-radius:16px;max-width:600px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.modal-header{background:var(--navy);color:var(--w);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:16px;letter-spacing:1px;}
+.modal-close{background:transparent;border:none;color:var(--w);font-size:24px;cursor:pointer;padding:0;width:30px;height:30px;display:flex;align-items:center;justify-content:center;}
+.modal-body{padding:22px;}
+
+/* LOADING */
+.loading{text-align:center;padding:40px 20px;}
+.spinner{display:inline-block;width:32px;height:32px;border:3px solid var(--gm);border-top-color:var(--org);border-radius:50%;animation:spin .6s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* BOTONES */
+.btn{padding:10px 16px;border:none;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;transition:all .2s;}
+.btn-primary{background:var(--org);color:var(--w);}
+.btn-primary:hover{background:var(--orl);}
+.btn-secondary{background:var(--navy);color:var(--w);}
+.btn-secondary:hover{background:#0a1629;}
+.btn-danger{background:var(--red);color:var(--w);}
+.btn-success{background:var(--green);color:var(--w);}
+
+/* RESPONSIVO */
+@media(max-width:600px){
+  .hdr{padding:10px 16px;}
+  .brand{font-size:18px;}
+  .main,.mw{padding:16px 12px 40px;}
+  .citem{flex-direction:column;align-items:flex-start;gap:12px;}
+  .cbtn{width:100%;}
+  .cbtn button{flex:1;}
+  .macro-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- PANTALLA HOME -->
+<div class="screen active" id="screen-home">
+  <div class="hdr">
+    <div class="brand">KSA <em>FIT</em></div>
+    <div class="hdr-right">
+      <button class="btn-g" onclick="ir('screen-login')">ACCEDER</button>
+    </div>
+  </div>
+  <div class="hw">
+    <h1 class="hl">Tu <em>Transformación</em></h1>
+    <p class="hsub">Programa integrado de entrenamiento y nutrición. Todo en un lugar, personalizado para ti.</p>
+    <div class="hbtns">
+      <button class="btn-p" onclick="ir('screen-registro')">REGISTRARSE</button>
+      <button class="btn-s" onclick="ir('screen-login')">YA TENGO CÓDIGO</button>
+    </div>
+  </div>
+</div>
+
+<!-- PANTALLA REGISTRO -->
+<div class="screen" id="screen-registro">
+  <div class="hdr">
+    <div class="brand">KSA <em>FIT</em></div>
+    <button class="btn-g" onclick="ir('screen-home')">← VOLVER</button>
+  </div>
+  <div class="main">
+    <div class="card">
+      <div class="ch"><div class="sp">1</div><h2>Datos Personales</h2></div>
+      <div class="cb">
+        <div class="g2">
+          <div class="fi"><label>Nombre <span class="req">*</span></label><input type="text" id="reg-nombre"></div>
+          <div class="fi"><label>Apellido <span class="req">*</span></label><input type="text" id="reg-apellido"></div>
+          <div class="fi"><label>Edad <span class="req">*</span></label><input type="number" id="reg-edad"></div>
+          <div class="fi"><label>Sexo <span class="req">*</span></label>
+            <select id="reg-sexo"><option>Selecciona</option><option>Masculino</option><option>Femenino</option></select>
+          </div>
+          <div class="fi"><label>Teléfono <span class="req">*</span></label><input type="tel" id="reg-telefono"></div>
+          <div class="fi"><label>Ciudad <span class="req">*</span></label><input type="text" id="reg-ciudad"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><div class="sp">2</div><h2>Medidas Corporales</h2></div>
+      <div class="cb">
+        <div class="g3">
+          <div class="fi"><label>Peso (kg) <span class="req">*</span></label><input type="number" id="reg-peso" step="0.1" onchange="calcularIMC()"></div>
+          <div class="fi"><label>Estatura (cm) <span class="req">*</span></label><input type="number" id="reg-estatura" step="0.1" onchange="calcularIMC()"></div>
+          <div class="fi"><label>IMC (automático)</label><input type="text" id="reg-imc" readonly style="background:var(--gl);"></div>
+          <div class="fi"><label>Peso Meta (kg) <span class="req">*</span></label><input type="number" id="reg-pesoMeta" step="0.1"></div>
+          <div class="fi"><label>Cintura (cm)</label><input type="number" id="reg-cintura" step="0.1"></div>
+          <div class="fi"><label>Cadera (cm)</label><input type="number" id="reg-cadera" step="0.1"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><div class="sp">3</div><h2>Información Deportiva</h2></div>
+      <div class="cb">
+        <div class="g2">
+          <div class="fi"><label>Nivel <span class="req">*</span></label>
+            <select id="reg-nivel"><option>Selecciona</option><option>Principiante</option><option>Intermedio</option><option>Avanzado</option></select>
+          </div>
+          <div class="fi"><label>Días disponibles/semana <span class="req">*</span></label>
+            <select id="reg-dias"><option>Selecciona</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+          </div>
+          <div class="fi"><label>Lugar de entrenamiento <span class="req">*</span></label>
+            <select id="reg-lugar"><option>Selecciona</option><option>Gym</option><option>Casa</option><option>Parque</option></select>
+          </div>
+          <div class="fi"><label>Lesiones/Limitaciones</label><input type="text" id="reg-lesiones"></div>
+          <div class="fi"><label>Objetivos <span class="req">*</span></label><input type="text" id="reg-objetivos" placeholder="Ej: Perder peso, Ganar músculo"></div>
+          <div class="fi"><label>Notas adicionales</label><textarea id="reg-notas"></textarea></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;padding-top:16px;">
+      <button class="btn-p" onclick="registrarUsuario()">REGISTRARSE</button>
+    </div>
+  </div>
+</div>
+
+<!-- PANTALLA ÉXITO REGISTRO -->
+<div class="screen" id="screen-exito">
+  <div class="hdr">
+    <div class="brand">KSA <em>FIT</em></div>
+  </div>
+  <div class="sc">
+    <h2>¡BIENVENIDO!</h2>
+    <p>Tu registro se completó exitosamente. Guarda tu código de acceso.</p>
+    <div class="cbox">
+      <div class="cl">Tu código de acceso es:</div>
+      <div class="cv" id="codigo-exito">—</div>
+    </div>
+    <p style="margin-bottom:28px;margin-top:14px;">Usa este código para acceder a tu plan de entrenamiento y nutrición personalizados.</p>
+    <button class="btn-p" onclick="ir('screen-home')">VOLVER AL INICIO</button>
+  </div>
+</div>
+
+<!-- PANTALLA LOGIN -->
+<div class="screen" id="screen-login">
+  <div class="hdr">
+    <div class="brand">KSA <em>FIT</em></div>
+    <button class="btn-g" onclick="ir('screen-home')">← VOLVER</button>
+  </div>
+  <div class="aw">
+    <div class="abox">
+      <h2>Inicia Sesión</h2>
+      <p>Ingresa tu código de 6 caracteres</p>
+      <input type="text" class="ci" id="login-codigo" placeholder="ABC123" maxlength="6" onkeypress="if(event.key==='Enter') loginUsuario()">
+      <div class="msg" id="login-msg"></div>
+      <button class="btn-p" style="width:100%;" onclick="loginUsuario()">ENTRAR</button>
+    </div>
+  </div>
+</div>
+
+<!-- PANTALLA USUARIO -->
+<div class="screen" id="screen-usuario">
+  <div class="hdr">
+    <div class="brand">KSA <em>FIT</em></div>
+    <div class="hdr-right">
+      <div class="user-badge" id="user-nombre">Usuario</div>
+      <button class="btn-g" onclick="logout()">SALIR</button>
+    </div>
+  </div>
+  <div class="main">
+    <div id="usuario-contenido" class="loading"><div class="spinner"></div></div>
+  </div>
+</div>
+
+<!-- PANTALLA ADMIN -->
+<div class="screen" id="screen-admin">
+  <div class="hdr">
+    <div class="brand">KSA <em>FIT</em> <span style="color:var(--org);font-size:12px;font-weight:600;">ADMIN</span></div>
+    <div class="hdr-right">
+      <button class="btn-g" onclick="logout()">SALIR</button>
+    </div>
+  </div>
+  <div class="mw">
+    <div class="pnl">
+      <div class="pnlh">👥 PANEL DE CONTROL</div>
+      <div class="pnlb">
+        <div class="tabs">
+          <button class="tab active" onclick="cambiarTab('usuarios',this)">👥 Usuarios</button>
+          <button class="tab" onclick="cambiarTab('config',this)">⚙️ Configuración</button>
+        </div>
+        <div class="tp active" id="tab-usuarios">
+          <div id="lista-usuarios" class="loading"><div class="spinner"></div></div>
+        </div>
+        <div class="tp" id="tab-config">
+          <p style="padding:20px;text-align:center;color:var(--gt);">Panel de configuración</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EDITAR PLAN -->
+<div class="modal" id="modal-editar">
+  <div class="modal-content">
+    <div class="modal-header">
+      <span id="modal-titulo">Editar Plan</span>
+      <button class="modal-close" onclick="cerrarModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- MODAL VER PLAN -->
+<div class="modal" id="modal-ver">
+  <div class="modal-content">
+    <div class="modal-header">
+      <span id="modal-ver-titulo">Plan del Usuario</span>
+      <button class="modal-close" onclick="cerrarModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-ver-body"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// KSA FIT - PLATAFORMA INTEGRADA
+// ═══════════════════════════════════════════════════════════
+
+// CONFIGURACIÓN
+const API_URL = 'https://script.google.com/macros/s/AKfycby7MYjMuWG1CZY_nGeE1sh9ItfYYhBFHDjLetX6qI1lBOWBsmsjvcv6RTzzV6oNi2N4/exec';
+const ADMIN_CODIGO = 'ADMIN123';
+let usuarioActual = null;
+let usuariosCache = [];
+
+// NAVEGACIÓN
+function ir(screenId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+}
+
+function logout() {
+  usuarioActual = null;
+  ir('screen-home');
+}
+
+function cambiarTab(tab, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tp').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+
+// API
+async function apiCall(action, data = {}) {
+  try {
+    if (!API_URL.includes('script.google.com')) {
+      console.warn('API URL no configurada');
+      return null;
+    }
+    
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({action, ...data})
+    });
+    
+    return await res.json();
+  } catch(e) {
+    console.error('Error API:', e);
+    return null;
+  }
+}
+
+// REGISTRO
+function calcularIMC() {
+  const peso = parseFloat(document.getElementById('reg-peso').value);
+  const estatura = parseFloat(document.getElementById('reg-estatura').value);
+  if (peso && estatura) {
+    const imc = (peso / ((estatura/100) ** 2)).toFixed(1);
+    document.getElementById('reg-imc').value = imc;
+  }
+}
+
+async function registrarUsuario() {
+  const campos = ['nombre', 'apellido', 'edad', 'sexo', 'telefono', 'ciudad', 'peso', 'estatura', 'pesoMeta', 'nivel', 'dias', 'lugar', 'objetivos'];
+  const datos = {};
+  
+  for (let campo of campos) {
+    const el = document.getElementById('reg-' + campo);
+    if (!el.value) {
+      alert('Por favor completa todos los campos requeridos (*)');
+      return;
+    }
+    datos[campo] = el.value;
+  }
+  
+  datos.imc = document.getElementById('reg-imc').value;
+  datos.cintura = document.getElementById('reg-cintura').value;
+  datos.cadera = document.getElementById('reg-cadera').value;
+  datos.lesiones = document.getElementById('reg-lesiones').value;
+  datos.notas = document.getElementById('reg-notas').value;
+  
+  const res = await apiCall('registro', datos);
+  if (res?.ok) {
+    document.getElementById('codigo-exito').textContent = res.codigo;
+    ir('screen-exito');
+  } else {
+    alert('Error al registrar. Intenta nuevamente.');
+  }
+}
+
+// LOGIN
+async function loginUsuario() {
+  const codigo = document.getElementById('login-codigo').value.toUpperCase().trim();
+  
+  if (!codigo) {
+    mostrarMensaje('login-msg', 'Ingresa tu código', 'error');
+    return;
+  }
+  
+  if (codigo === ADMIN_CODIGO) {
+    usuarioActual = {id: 'ADMIN', codigo: 'ADMIN', nombre: 'Administrador', esAdmin: true};
+    cargarPanelAdmin();
+    return;
+  }
+  
+  const res = await apiCall('login', {codigo});
+  if (res?.ok && res.usuario) {
+    usuarioActual = res.usuario;
+    document.getElementById('user-nombre').textContent = res.usuario.Nombre;
+    cargarPlanUsuario();
+  } else {
+    mostrarMensaje('login-msg', '❌ Código no encontrado', 'error');
+  }
+}
+
+// PANEL USUARIO
+async function cargarPlanUsuario() {
+  ir('screen-usuario');
+  
+  const res = await apiCall('getPlan', {usuarioId: usuarioActual.ID});
+  if (!res?.ok) {
+    document.getElementById('usuario-contenido').innerHTML = '<p style="padding:20px;text-align:center;">Error al cargar el plan</p>';
+    return;
+  }
+  
+  const usuario = res.usuario;
+  const planEnt = usuario.PlanEntrenamiento || {};
+  const planNut = usuario.PlanNutricion || {};
+  
+  let html = `
+    <div class="wb">
+      <div class="wbi">🏋️</div>
+      <div>
+        <div class="wbt">${usuario.Nombre}</div>
+        <div class="wbs">${usuario.Objetivos}</div>
+      </div>
+    </div>
+  `;
+  
+  html += `
+    <div class="card">
+      <div class="ch"><div class="sp">💪</div><h2>Plan de Entrenamiento</h2></div>
+      <div class="cb">
+  `;
+  
+  if (planEnt.semana && planEnt.ejercicios) {
+    html += `<p style="margin-bottom:14px;font-weight:600;color:var(--navy);">Semana: ${planEnt.semana}</p>`;
+    planEnt.ejercicios.forEach((ej, i) => {
+      html += `
+        <div class="ejercicio-card">
+          <div class="ejercicio-num">${i+1}. ${ej.nombre}</div>
+          <div class="ejercicio-desc">${ej.descripcion}</div>
+          <div class="ejercicio-meta">
+            <div class="meta-box"><div class="meta-label">Series</div><div class="meta-valor">${ej.series}</div></div>
+            <div class="meta-box"><div class="meta-label">Repeticiones</div><div class="meta-valor">${ej.repeticiones}</div></div>
+          </div>
+        </div>
+      `;
+    });
+  } else {
+    html += '<p style="color:var(--gt);padding:20px;text-align:center;">Tu plan de entrenamiento aún no ha sido creado</p>';
+  }
+  
+  html += '</div></div>';
+  
+  html += `
+    <div class="card">
+      <div class="ch"><div class="sp">🥗</div><h2>Plan Nutricional</h2></div>
+      <div class="cb">
+  `;
+  
+  if (planNut.calorias) {
+    html += '<div class="macro-grid">';
+    html += `<div class="macro-box"><div class="ml">Calorías</div><div class="mv">${planNut.calorias}</div></div>`;
+    if (planNut.macros) {
+      html += `<div class="macro-box"><div class="ml">Proteína</div><div class="mv">${planNut.macros.prot || '-'}</div></div>`;
+      html += `<div class="macro-box"><div class="ml">Carbohidratos</div><div class="mv">${planNut.macros.carbs || '-'}</div></div>`;
+      html += `<div class="macro-box"><div class="ml">Grasas</div><div class="mv">${planNut.macros.grasas || '-'}</div></div>`;
+    }
+    html += '</div>';
+    
+    if (planNut.comidas && planNut.comidas.length > 0) {
+      html += '<div style="margin-top:16px;"><p style="font-weight:600;margin-bottom:10px;">Tiempos de Comida:</p>';
+      planNut.comidas.forEach(c => {
+        html += `
+          <div class="ejercicio-card">
+            <div class="ejercicio-nombre">${c.hora}</div>
+            <div class="ejercicio-desc">${c.desc}</div>
+          </div>
+        `;
+      });
+      html += '</div>';
+    }
+  } else {
+    html += '<p style="color:var(--gt);padding:20px;text-align:center;">Tu plan nutricional aún no ha sido creado</p>';
+  }
+  
+  html += '</div></div>';
+  
+  document.getElementById('usuario-contenido').innerHTML = html;
+}
+
+// PANEL ADMIN
+async function cargarPanelAdmin() {
+  ir('screen-admin');
+  
+  const res = await apiCall('getClientes');
+  if (!res?.ok || !res.clientes) {
+    document.getElementById('lista-usuarios').innerHTML = '<p style="padding:20px;text-align:center;">Error al cargar usuarios</p>';
+    return;
+  }
+  
+  usuariosCache = res.clientes;
+  
+  let html = '<ul class="clist">';
+  res.clientes.forEach(u => {
+    html += `
+      <li class="citem">
+        <div class="cinfo">
+          <h3>${u.Nombre} ${u.Apellido}</h3>
+          <p>${u.Objetivos} • ${u.Nivel}</p>
+          <p style="font-size:11px;margin-top:4px;">Código: <strong>${u.Codigo}</strong> | Estado: <span class="bstat ${u.Estado === 'activo' ? 'bactivo' : 'bpend'}">${u.Estado}</span></p>
+        </div>
+        <div class="cbtn">
+          <button class="bedit" onclick="editarPlan('${u.ID}')">✏️ EDITAR</button>
+          <button class="bview" onclick="verPlan('${u.ID}')">👁 VER</button>
+        </div>
+      </li>
+    `;
+  });
+  html += '</ul>';
+  
+  document.getElementById('lista-usuarios').innerHTML = html;
+}
+
+// EDITAR PLAN
+function editarPlan(usuarioId) {
+  const usuario = usuariosCache.find(u => u.ID === usuarioId);
+  if (!usuario) return;
+  
+  let html = `
+    <div class="editor-form">
+      <h3 style="margin-bottom:16px;color:var(--navy);font-weight:700;">${usuario.Nombre} ${usuario.Apellido}</h3>
+      
+      <div style="margin-bottom:20px;border-bottom:2px solid var(--gm);padding-bottom:16px;">
+        <h4 style="color:var(--navy);font-weight:700;margin-bottom:12px;">📋 Plan de Entrenamiento</h4>
+        
+        <div class="fi" style="margin-bottom:14px;">
+          <label>Semana / Tipo</label>
+          <select id="edit-semana">
+            <option value="">Selecciona</option>
+            <option value="PECHO-TRICEPS-ABS">Pecho - Tríceps - Abdomen</option>
+            <option value="ESPALDA-BICEPS-CARDIO">Espalda - Bíceps - Cardio</option>
+            <option value="PIERNA-HOMBRO-CARDIO-ABS">Pierna - Hombro - Cardio - Abs</option>
+          </select>
+        </div>
+        
+        <div style="margin-bottom:12px;">
+          <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gt);display:block;margin-bottom:8px;">Ejercicios</label>
+          <div id="edit-ejercicios"></div>
+          <button type="button" class="btn-add" onclick="agregarEjercicio('edit-ejercicios')" style="width:100%;padding:10px;">+ Agregar Ejercicio</button>
+        </div>
+      </div>
+      
+      <div style="margin-bottom:20px;padding-bottom:16px;">
+        <h4 style="color:var(--navy);font-weight:700;margin-bottom:12px;">🥗 Plan Nutricional</h4>
+        
+        <div class="g2" style="margin-bottom:12px;">
+          <div class="fi"><label>Calorías/día</label><input type="text" id="edit-calorias" placeholder="Ej: 1800 kcal"></div>
+          <div class="fi"><label>Proteína/día</label><input type="text" id="edit-prot" placeholder="Ej: 150g"></div>
+          <div class="fi"><label>Carbohidratos/día</label><input type="text" id="edit-carbs" placeholder="Ej: 200g"></div>
+          <div class="fi"><label>Grasas/día</label><input type="text" id="edit-grasas" placeholder="Ej: 60g"></div>
+        </div>
+        
+        <div style="margin-bottom:12px;">
+          <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gt);display:block;margin-bottom:8px;">Tiempos de Comida</label>
+          <div id="edit-comidas"></div>
+          <button type="button" class="btn-add" onclick="agregarComida('edit-comidas')" style="width:100%;padding:10px;">+ Agregar Comida</button>
+        </div>
+      </div>
+      
+      <button class="btn-save" onclick="guardarPlan('${usuarioId}')">💾 GUARDAR PLAN</button>
+    </div>
+  `;
+  
+  document.getElementById('modal-titulo').textContent = `Editar Plan - ${usuario.Nombre}`;
+  document.getElementById('modal-body').innerHTML = html;
+  abrirModal('modal-editar');
+  
+  const planEnt = usuario.PlanEntrenamiento || {};
+  const planNut = usuario.PlanNutricion || {};
+  
+  if (planEnt.semana) document.getElementById('edit-semana').value = planEnt.semana;
+  if (planNut.calorias) document.getElementById('edit-calorias').value = planNut.calorias;
+  if (planNut.macros) {
+    document.getElementById('edit-prot').value = planNut.macros.prot || '';
+    document.getElementById('edit-carbs').value = planNut.macros.carbs || '';
+    document.getElementById('edit-grasas').value = planNut.macros.grasas || '';
+  }
+  
+  if (planEnt.ejercicios) {
+    planEnt.ejercicios.forEach((ej, i) => {
+      const div = document.createElement('div');
+      div.className = 'ejercicio-editor';
+      div.innerHTML = `
+        <div class="fi" style="margin-bottom:8px;"><label style="font-size:11px;">Nombre del ejercicio</label><input type="text" value="${ej.nombre || ''}" onchange="guardarEjercicio('edit-ejercicios',${i},'nombre',this.value)"></div>
+        <div class="fi" style="margin-bottom:8px;"><label style="font-size:11px;">Descripción/Instrucciones</label><textarea onchange="guardarEjercicio('edit-ejercicios',${i},'descripcion',this.value)" style="min-height:60px;">${ej.descripcion || ''}</textarea></div>
+        <div class="g2" style="margin-bottom:8px;">
+          <div class="fi"><label style="font-size:11px;">Series</label><input type="text" value="${ej.series || ''}" onchange="guardarEjercicio('edit-ejercicios',${i},'series',this.value)"></div>
+          <div class="fi"><label style="font-size:11px;">Repeticiones</label><input type="text" value="${ej.repeticiones || ''}" onchange="guardarEjercicio('edit-ejercicios',${i},'repeticiones',this.value)"></div>
+        </div>
+        <button type="button" class="btn-del" onclick="eliminarEjercicio('edit-ejercicios',${i})">🗑 Eliminar</button>
+      `;
+      document.getElementById('edit-ejercicios').appendChild(div);
+    });
+  }
+  
+  if (planNut.comidas) {
+    planNut.comidas.forEach((c, i) => {
+      const div = document.createElement('div');
+      div.className = 'ejercicio-editor';
+      div.innerHTML = `
+        <div class="fi" style="margin-bottom:8px;"><label style="font-size:11px;">Horario/Tipo</label><input type="text" value="${c.hora || ''}" onchange="guardarComida('edit-comidas',${i},'hora',this.value)"></div>
+        <div class="fi" style="margin-bottom:8px;"><label style="font-size:11px;">Descripción de alimentos</label><textarea onchange="guardarComida('edit-comidas',${i},'desc',this.value)" style="min-height:60px;">${c.desc || ''}</textarea></div>
+        <button type="button" class="btn-del" onclick="eliminarComida('edit-comidas',${i})">🗑 Eliminar</button>
+      `;
+      document.getElementById('edit-comidas').appendChild(div);
+    });
+  }
+}
+
+function agregarEjercicio(contId) {
+  const div = document.createElement('div');
+  div.className = 'ejercicio-editor';
+  div.innerHTML = `
+    <div class="fi" style="margin-bottom:8px;"><label style="font-size:11px;">Nombre del ejercicio</label><input type="text"></div>
+    <div class="fi" style="margin-bottom:8px;"><label style="font-size:11px;">Descripción/Instrucciones</label><textarea style="min-height:60px;"></textarea></div>
+    <div class="g2" style="margin-bottom:8px;">
+      <div class="fi"><label style="font-size:11px;">Series</label><input type="text"></div>
+      <div class="fi"><label style="font-size:11px;">Repeticiones</label><input type="text"></div>
+    </div>
+    <button type="button" class="btn-del" onclick="this.parentElement.remove()">🗑 Eliminar</button>
+  `;
+  document.getElementById(contId).appendChild(div);
+}
+
+function agregarComida(contId) {
+  const div = document.createElement('div');
+  div.className = 'ejercicio-editor';
+  div.innerHTML = `
+    <div class="fi" style="margin-bottom:8px;"><label style="font-size:11px;">Horario/Tipo</label><input type="text"></div>
+    <div class="fi" style="margin-bottom:8px;"><label style="font-size:11px;">Descripción de alimentos</label><textarea style="min-height:60px;"></textarea></div>
+    <button type="button" class="btn-del" onclick="this.parentElement.remove()">🗑 Eliminar</button>
+  `;
+  document.getElementById(contId).appendChild(div);
+}
+
+async function guardarPlan(usuarioId) {
+  const semana = document.getElementById('edit-semana').value;
+  
+  const ejercicios = [];
+  document.querySelectorAll('#edit-ejercicios .ejercicio-editor').forEach(div => {
+    const inputs = div.querySelectorAll('input, textarea');
+    ejercicios.push({
+      nombre: inputs[0].value,
+      descripcion: inputs[1].value,
+      series: inputs[2].value,
+      repeticiones: inputs[3].value
+    });
+  });
+  
+  const comidas = [];
+  document.querySelectorAll('#edit-comidas .ejercicio-editor').forEach(div => {
+    const inputs = div.querySelectorAll('input, textarea');
+    comidas.push({
+      hora: inputs[0].value,
+      desc: inputs[1].value
+    });
+  });
+  
+  const planEnt = {semana, ejercicios};
+  const planNut = {
+    calorias: document.getElementById('edit-calorias').value,
+    macros: {
+      prot: document.getElementById('edit-prot').value,
+      carbs: document.getElementById('edit-carbs').value,
+      grasas: document.getElementById('edit-grasas').value
+    },
+    comidas
+  };
+  
+  const res1 = await apiCall('guardarPlanEntrenamiento', {usuarioId, planEntrenamiento: planEnt});
+  const res2 = await apiCall('guardarPlanNutricion', {usuarioId, planNutricion: planNut});
+  
+  if (res1?.ok && res2?.ok) {
+    alert('✅ Plan guardado exitosamente');
+    cerrarModal();
+    cargarPanelAdmin();
+  } else {
+    alert('Error al guardar el plan');
+  }
+}
+
+function verPlan(usuarioId) {
+  const usuario = usuariosCache.find(u => u.ID === usuarioId);
+  if (!usuario) return;
+  
+  const planEnt = usuario.PlanEntrenamiento || {};
+  const planNut = usuario.PlanNutricion || {};
+  
+  let html = `<div style="margin-bottom:20px;">
+    <h3 style="color:var(--navy);margin-bottom:8px;">${usuario.Nombre} ${usuario.Apellido}</h3>
+    <p style="color:var(--gt);font-size:13px;">${usuario.Objetivos}</p>
+  </div>`;
+  
+  if (planEnt.ejercicios) {
+    html += `<h4 style="color:var(--navy);margin-bottom:12px;">💪 Plan de Entrenamiento (${planEnt.semana})</h4>`;
+    planEnt.ejercicios.forEach((ej, i) => {
+      html += `
+        <div class="ejercicio-card" style="margin-bottom:10px;">
+          <div style="font-weight:700;color:var(--navy);">${i+1}. ${ej.nombre}</div>
+          <div style="font-size:12px;color:var(--gt);margin:6px 0;">${ej.descripcion}</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;font-size:12px;">
+            <div style="background:var(--gl);padding:6px;border-radius:4px;"><strong>${ej.series} series</strong></div>
+            <div style="background:var(--gl);padding:6px;border-radius:4px;"><strong>${ej.repeticiones} reps</strong></div>
+          </div>
+        </div>
+      `;
+    });
+  }
+  
+  if (planNut.calorias) {
+    html += `<h4 style="color:var(--navy);margin-top:20px;margin-bottom:12px;">🥗 Plan Nutricional</h4>`;
+    html += `
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px;">
+        <div style="background:var(--gl);padding:10px;border-radius:8px;text-align:center;">
+          <div style="font-size:11px;font-weight:600;color:var(--gt);">CALORÍAS</div>
+          <div style="font-size:18px;font-weight:900;color:var(--org);">${planNut.calorias}</div>
+        </div>
+        <div style="background:var(--gl);padding:10px;border-radius:8px;text-align:center;">
+          <div style="font-size:11px;font-weight:600;color:var(--gt);">PROTEÍNA</div>
+          <div style="font-size:18px;font-weight:900;color:var(--org);">${planNut.macros?.prot || '-'}</div>
+        </div>
+      </div>
+    `;
+    
+    if (planNut.comidas) {
+      html += '<div style="margin-top:12px;"><strong style="display:block;margin-bottom:8px;color:var(--navy);">Tiempos de Comida:</strong>';
+      planNut.comidas.forEach(c => {
+        html += `
+          <div style="background:var(--gl);padding:10px;border-radius:6px;margin-bottom:8px;border-left:3px solid var(--org);">
+            <div style="font-weight:700;color:var(--navy);">${c.hora}</div>
+            <div style="font-size:12px;color:var(--gt);margin-top:4px;">${c.desc}</div>
+          </div>
+        `;
+      });
+      html += '</div>';
+    }
+  }
+  
+  document.getElementById('modal-ver-titulo').textContent = `Plan - ${usuario.Nombre}`;
+  document.getElementById('modal-ver-body').innerHTML = html;
+  abrirModal('modal-ver');
+}
+
+// MODAL
+function abrirModal(id) {
+  document.getElementById(id).classList.add('active');
+}
+
+function cerrarModal() {
+  document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
+}
+
+// MENSAJES
+function mostrarMensaje(id, texto, tipo = 'error') {
+  const el = document.getElementById(id);
+  el.textContent = texto;
+  el.className = 'msg ' + (tipo === 'error' ? 'merr' : tipo === 'exito' ? 'msuc' : 'mpend');
+  el.style.display = 'block';
+}
+</script>
+</body>
+</html>
